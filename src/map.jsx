@@ -350,7 +350,7 @@ export default function ShahnamehMap() {
       <section aria-label="The road of the seven khans" className="px-5 pt-2.5 pb-4" style={leaf}>
         <style>{'@keyframes khan-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.khan-in{animation:none!important}}'}</style>
         <div key={trip} className="khan-in" aria-live={playing ? 'off' : 'polite'} style={{ animation: 'khan-in .45s ease-out both' }}>
-          <div className="flex items-center justify-between gap-3"><span className="text-[13px]" style={{ color: soft }}>{trip === 0 ? 'Before the first khan' : trip === LAST ? 'After the seventh khan' : 'Khan ' + trip + ' of 7'}</span><span dir="rtl" lang="fa" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 21, lineHeight: 2.3, color: RED }}>{s.fa + (trip && trip < LAST ? ': ' + s.fb : '')}</span></div>
+          <div className="flex items-center justify-between gap-3"><span className="text-[13px] whitespace-nowrap" style={{ color: soft }}>{trip === 0 ? 'Before the first khan' : trip === LAST ? 'After the seventh khan' : 'Khan ' + trip + ' of 7'}</span><span dir="rtl" lang="fa" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 21, lineHeight: 2.3, color: RED }}>{s.fa + (trip && trip < LAST && (roomy || !wide) ? ': ' + s.fb : '')}</span></div>
           <div className="text-[17px] font-semibold leading-snug">{s.en}</div>
           {!roomy && <p className="m-0 mt-1 text-[14px] leading-[1.5]" style={{ color: soft }}>{s.t}</p>}
           <div dir="rtl" lang="fa" className="mt-1" style={{ fontFamily: NAST, fontWeight: 500, fontSize: roomy ? 20 : 17, lineHeight: 2.35 }}><div>{s.v[2]}</div><div style={{ textAlign: 'left' }}>{s.v[3]}</div></div>
