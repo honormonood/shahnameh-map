@@ -4,6 +4,8 @@ An interactive map of the lands of Ferdowsi's Shahnameh, drawn on the real terra
 
 **[Open the map](https://honormonood.github.io/shahnameh-map/)** · **[Ride with Rostam through the seven khans](https://honormonood.github.io/shahnameh-map/?story=haftkhan)**
 
+If that page does not open yet, use the preview: [the map](https://htmlpreview.github.io/?https://github.com/honormonood/shahnameh-map/blob/main/index.html) · [the seven khans](https://htmlpreview.github.io/?https://github.com/honormonood/shahnameh-map/blob/main/index.html#story=haftkhan)
+
 [![The seven khans of Rostam on the map](assets/preview.jpg)](https://honormonood.github.io/shahnameh-map/?story=haftkhan)
 
 ## هفت‌خانِ رستم

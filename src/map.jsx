@@ -38,10 +38,14 @@ STORIES.forEach((s) => {
 const CERT = { known: 'Known', approx: 'Approximate, or placed by tradition', open: 'Unknown or disputed' };
 const verseUrl = (v) => 'https://ganjoor.net/ferdousi/shahname/' + v[0] + '#bn' + v[1];
 const TRIP = STORIES.find((s) => s.trip), LAST = TRIP.trip.length - 1;
-const readKhan = () => { const q = new URLSearchParams(window.location.search), n = Number(q.get('khan')); return q.get('story') === TRIP.id && n >= 1 && n <= LAST ? Math.floor(n) : 0; };
-const writeKhan = (n) => { const u = new URL(window.location.href); if (n) u.searchParams.set('khan', n); else u.searchParams.delete('khan'); window.history.replaceState(window.history.state, '', u.toString()); };
-const readUrl = () => { const q = new URLSearchParams(window.location.search); const s = q.get('story'), p = q.get('place'); return s && STORIES.some((x) => x.id === s) ? { type: 'story', id: s } : p && BY[p] ? { type: 'place', id: p } : null; };
-const writeUrl = (sel, push) => { const u = new URL(window.location.href); u.searchParams.delete('story'); u.searchParams.delete('place'); u.searchParams.delete('khan'); if (sel) u.searchParams.set(sel.type, sel.id); window.history[push ? 'pushState' : 'replaceState'](push ? { shahnameh: 1 } : window.history.state, '', u.toString()); };
+// the state lives in the query string; an HTML previewer uses that for the page address, so there it lives after the #
+const HASHED = /^\?https?:/.test(window.location.search);
+const params = () => new URLSearchParams(HASHED ? window.location.hash.slice(1) : window.location.search);
+const address = (q) => { const u = new URL(window.location.href); if (HASHED) u.hash = q.toString(); else u.search = q.toString(); return u.toString(); };
+const readKhan = () => { const q = params(), n = Number(q.get('khan')); return q.get('story') === TRIP.id && n >= 1 && n <= LAST ? Math.floor(n) : 0; };
+const writeKhan = (n) => { const q = params(); if (n) q.set('khan', n); else q.delete('khan'); window.history.replaceState(window.history.state, '', address(q)); };
+const readUrl = () => { const q = params(); const s = q.get('story'), p = q.get('place'); return s && STORIES.some((x) => x.id === s) ? { type: 'story', id: s } : p && BY[p] ? { type: 'place', id: p } : null; };
+const writeUrl = (sel, push) => { const q = params(); q.delete('story'); q.delete('place'); q.delete('khan'); if (sel) q.set(sel.type, sel.id); window.history[push ? 'pushState' : 'replaceState'](push ? { shahnameh: 1 } : window.history.state, '', address(q)); };
 
 function paint(ctx, o) {
   const { w, h, v, A, lang, modern, sel, stop, hover, prog, ui, all, ride, trip } = o, k = v.k, S = (p) => [p[0] * k + v.x, p[1] * k + v.y];
