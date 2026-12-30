@@ -53,3 +53,9 @@ npm run build
 ```
 
 Places, verses and routes are in `src/data.js`.
+
+The website is published from the `gh-pages` branch. To update it, push `main` there too:
+
+```
+git push origin main:gh-pages
+```
