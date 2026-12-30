@@ -1,0 +1,20 @@
+{
+  "name": "shahnameh-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive map of the lands of Ferdowsi's Shahnameh",
+  "scripts": {
+    "build": "npm run js && npm run css",
+    "js": "esbuild src/main.jsx --bundle --minify --target=es2020 --outfile=build/app.js",
+    "css": "tailwindcss -i src/style.css -o build/app.css --minify"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4",
+    "esbuild": "^0.25",
+    "tailwindcss": "^4"
+  }
+}
