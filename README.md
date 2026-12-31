@@ -2,9 +2,7 @@
 
 An interactive map of the lands of Ferdowsi's Shahnameh, drawn on the real terrain of the Middle East, Iran and Central Asia.
 
-**[Open the map](https://honormonood.github.io/shahnameh-map/)** · **[Ride with Rostam through the seven khans](https://honormonood.github.io/shahnameh-map/?story=haftkhan)**
-
-If that page does not open yet, use the preview: [the map](https://htmlpreview.github.io/?https://github.com/honormonood/shahnameh-map/blob/main/index.html) · [the seven khans](https://htmlpreview.github.io/?https://github.com/honormonood/shahnameh-map/blob/main/index.html#story=haftkhan)
+**[Open the map](https://honormonood.github.io/shahnameh-map/)** · **[Rostam's seven khans](https://honormonood.github.io/shahnameh-map/?story=haftkhan)** · **[Esfandiar's seven khans](https://honormonood.github.io/shahnameh-map/?story=esfandiar)**
 
 [![The seven khans of Rostam on the map](assets/preview.jpg)](https://honormonood.github.io/shahnameh-map/?story=haftkhan)
 
@@ -22,7 +20,23 @@ Rostam rides from Sistan to free Kay Kavus from the White Div. The map follows h
 | 6 | Arzhang Div · ارژنگ دیو | [سر و گوش بگرفت و یالش دلیر / سر از تن بکندش به کردار شیر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh10#bn6) |
 | 7 | The White Div · دیوِ سپید | [به تاریکی اندر یکی کوه دید / سراسر شده غار ازو ناپدید](https://ganjoor.net/ferdousi/shahname/kkavoos/sh11#bn21) |
 
-A link can open one khan directly, for example [`?story=haftkhan&khan=3`](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=3).
+## هفت‌خانِ اسفندیار
+
+Esfandiar rides from Balkh to the Brazen Fort to free his two sisters. His fifth khan, the killing of the Simurgh, has a five-second animation.
+
+[![The Simurgh attacks the wagon of blades and Esfandiar rises from the chest](assets/video/simurgh-animated.webp)](https://honormonood.github.io/shahnameh-map/?story=esfandiar&khan=5)
+
+| Khan | | Beyt |
+| --- | --- | --- |
+| 1 | The two wolves · دو گرگ | [سراسر به شمشیرشان کرد چاک / گل انگیخت از خون ایشان ز خاک](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh2#bn64) |
+| 2 | The lion and the lioness · شیرِ نر و ماده | [ز سر تا میانش به دو نیم گشت / دل شیر ماده پر از بیم گشت](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh3#bn19) |
+| 3 | The dragon · اژدها | [به کامش چو تیغ اندر آمد بماند / چو دریای خون از دهان برفشاند](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh4#bn35) |
+| 4 | The witch · زنِ جادو | [بینداخت زنجیر در گردنش / بر آن سان که نیرو ببرد از تنش](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh5#bn46) |
+| 5 | The Simurgh · سیمرغ | [بر آن تیغها زد دو پا و دو پر / نماند ایچ سیمرغ را زیب و فر](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh6#bn31) |
+| 6 | Three days of snow · سه روز برف | [ببارید از ابر تاریک برف / زمینی پر از برف و بادی شگرف](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh7#bn72) |
+| 7 | The water without a bottom · دریای بی‌بن | [به دریا سبک‌بار شد بارگی / سپاه اندر آمد به یکبارگی](https://ganjoor.net/ferdousi/shahname/7esfandyar/sh8#bn26) |
+
+A link can open one khan directly, for example [`?story=esfandiar&khan=5`](https://honormonood.github.io/shahnameh-map/?story=esfandiar&khan=5).
 
 ## What else is on the map
 
@@ -33,10 +47,10 @@ A link can open one khan directly, for example [`?story=haftkhan&khan=3`](https:
 ## Sources and limits
 
 - Verses and couplet counts come from the text on [Ganjoor](https://ganjoor.net/ferdousi/shahname). Other editions differ. The English lines are plain translations made for this map.
-- The poem does not say where the seven khans are, so they are spaced evenly along the road. A name marked with ؟ is unknown or disputed, and that includes Mazandaran.
+- The poem does not say where the khans of either hero are, so they are spaced evenly along each road. A name marked with ؟ is unknown or disputed, and that includes Mazandaran.
 - Only the Jeyhun is a border the poem states. The other edges between the lands are approximate and soft on purpose.
 - Coastlines, rivers and modern borders: [Natural Earth](https://www.naturalearthdata.com/). Terrain: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), which combine SRTM, GMTED2010, ETOPO1 and other public elevation data.
-- The paintings are AI-generated in the style of Safavid miniatures. They are not historical works.
+- The paintings and the animation are AI-generated in the style of Safavid miniatures. They are not historical works.
 - Fonts: Noto Nastaliq Urdu and Markazi Text, under the SIL Open Font License.
 
 ## Run it on your computer

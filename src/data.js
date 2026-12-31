@@ -354,7 +354,10 @@ export const STORIES = [
     ],
     "fb": "پایانِ راه"
    }
-  ]
+  ],
+  "rider": "rostam",
+  "flip": true,
+  "call": "Ride with Rostam"
  },
  {
   "id": "kavus",
@@ -702,23 +705,7 @@ export const STORIES = [
   "fa": "هفت‌خانِ اسفندیار",
   "en": "Esfandiar's seven khans",
   "age": "Heroes",
-  "art": [
-   "fortress",
-   62.6,
-   41.9,
-   150
-  ],
-  "intro": "Goshtasp promises his son the throne if he brings his sisters back from Turan. Of three roads, Esfandiar takes the one of seven days.",
-  "labourLeg": 1,
-  "labours": [
-   "Two wolves",
-   "A lion and a lioness",
-   "A dragon, killed from inside a wagon set with blades",
-   "A witch",
-   "A Simurgh",
-   "Three days of snow",
-   "A deep river"
-  ],
+  "intro": "Arjasp, the king of Turan, holds Esfandiar's two sisters in the Brazen Fort, and Goshtasp promises his son the throne if he brings them home. Esfandiar takes the shortest road, with his prisoner Gorgsar as guide. The poem does not say where the khans are, so they are spaced evenly here.",
   "routes": [
    [
     {
@@ -748,6 +735,138 @@ export const STORIES = [
      ]
     }
    ]
+  ],
+  "rider": "esfandiar",
+  "tripLeg": 1,
+  "lean": 0,
+  "call": "Ride with Esfandiar",
+  "trip": [
+   {
+    "fa": "آغازِ راه",
+    "en": "The road begins",
+    "t": "Three roads lead to the Brazen Fort: three months, two months or one week. Esfandiar takes the short one, which is full of wild beasts.",
+    "v": [
+     "7esfandyar/sh2",
+     37,
+     "بدو گفت ما را جز این راه نیست",
+     "به گیتی به از راه کوتاه نیست",
+     "He said: We have no road but this one; nothing in the world is better than the short road."
+    ],
+    "fb": "از بلخ"
+   },
+   {
+    "fa": "خانِ نخست",
+    "en": "The two wolves",
+    "art": "esf1",
+    "t": "Two wolves as big as elephants, with horns like deer. He weakens them with arrows, then kills them with his sword.",
+    "v": [
+     "7esfandyar/sh2",
+     64,
+     "سراسر به شمشیرشان کرد چاک",
+     "گل انگیخت از خون ایشان ز خاک",
+     "With his sword he cut them all to pieces, and their blood turned the dust to mud."
+    ],
+    "fb": "دو گرگ"
+   },
+   {
+    "fa": "خانِ دوم",
+    "en": "The lion and the lioness",
+    "art": "esf2",
+    "t": "He goes ahead of his army alone and kills both lions, each with one blow.",
+    "v": [
+     "7esfandyar/sh3",
+     19,
+     "ز سر تا میانش به دو نیم گشت",
+     "دل شیر ماده پر از بیم گشت",
+     "From head to waist it was split in two, and the lioness's heart was filled with fear."
+    ],
+    "fb": "شیرِ نر و ماده"
+   },
+   {
+    "fa": "خانِ سوم",
+    "en": "The dragon",
+    "art": "esf3",
+    "t": "He builds a wagon covered with blades and hides in a chest on top of it. The dragon swallows it, and the blades stick in its throat. He climbs out and kills it, then faints from its poison smoke.",
+    "v": [
+     "7esfandyar/sh4",
+     35,
+     "به کامش چو تیغ اندر آمد بماند",
+     "چو دریای خون از دهان برفشاند",
+     "When the blades went into its throat they stayed there, and it poured blood from its mouth like a sea."
+    ],
+    "fb": "اژدها"
+   },
+   {
+    "fa": "خانِ چهارم",
+    "en": "The witch",
+    "art": "esf4",
+    "t": "He sings beside a spring, and a witch comes to him as a beautiful girl. He throws a steel chain from Zoroaster around her neck, and she turns old again.",
+    "v": [
+     "7esfandyar/sh5",
+     46,
+     "بینداخت زنجیر در گردنش",
+     "بر آن سان که نیرو ببرد از تنش",
+     "He threw the chain around her neck, so that it took the strength from her body."
+    ],
+    "fb": "زنِ جادو"
+   },
+   {
+    "fa": "خانِ پنجم",
+    "en": "The Simurgh",
+    "art": "esf5",
+    "clip": "simurgh",
+    "t": "The Simurgh attacks the wagon and is cut by its blades. Its two chicks fly away, and Esfandiar kills it with his sword. Later in the poem, the Simurgh that helps Rostam says this bird was its mate.",
+    "v": [
+     "7esfandyar/sh6",
+     31,
+     "بر آن تیغها زد دو پا و دو پر",
+     "نماند ایچ سیمرغ را زیب و فر",
+     "It struck those blades with both feet and both wings; nothing was left of the Simurgh's beauty and glory."
+    ],
+    "fb": "سیمرغ"
+   },
+   {
+    "fa": "خانِ ششم",
+    "en": "Three days of snow",
+    "art": "esf6",
+    "t": "On a fine spring day a storm comes down from the mountain. It snows for three days and nights, until the army prays and a gentle wind clears the sky.",
+    "v": [
+     "7esfandyar/sh7",
+     72,
+     "ببارید از ابر تاریک برف",
+     "زمینی پر از برف و بادی شگرف",
+     "Snow fell from the dark cloud: a land full of snow, and a mighty wind."
+    ],
+    "fb": "سه روز برف"
+   },
+   {
+    "fa": "خانِ هفتم",
+    "en": "The water without a bottom",
+    "art": "esf7",
+    "t": "At night they reach a deep water. The prisoner Gorgsar is untied to show them where to cross. Afterwards he curses Esfandiar, and Esfandiar kills him.",
+    "v": [
+     "7esfandyar/sh8",
+     26,
+     "به دریا سبک‌بار شد بارگی",
+     "سپاه اندر آمد به یکبارگی",
+     "In the water the horses grew light, and the whole army went in at once."
+    ],
+    "fb": "دریای بی‌بن"
+   },
+   {
+    "fa": "رهاییِ خواهران",
+    "en": "The sisters go free",
+    "art": "esf8",
+    "t": "Esfandiar enters the Brazen Fort dressed as a merchant, with fighters hidden in his chests. He kills Arjasp and takes his sisters Homay and Beh-Afarid home.",
+    "v": [
+     "7esfandyar/sh12",
+     42,
+     "همان خواهران را بر اسپان نشاند",
+     "ز درگاه ارجاسپ لشکر براند",
+     "He set his sisters on horses, and led his men away from Arjasp's court."
+    ],
+    "fb": "پایانِ راه"
+   }
   ]
  },
  {
