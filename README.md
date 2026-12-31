@@ -6,19 +6,64 @@ An interactive map of the lands of Ferdowsi's Shahnameh, drawn on the real terra
 
 [![The seven khans of Rostam on the map](assets/preview.jpg)](https://honormonood.github.io/shahnameh-map/?story=haftkhan)
 
+## داستان‌ها
+
+22 stories, each with an animation. Click a picture to open the story on the map.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=kaveh"><img src="assets/video/key/kaveh.webp" alt="Kaveh the blacksmith" width="100%"></a><br><b>Kaveh the blacksmith</b><br>کاوهٔ آهنگر</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=zahhak"><img src="assets/video/key/zahhak.webp" alt="The fall of Zahhak" width="100%"></a><br><b>The fall of Zahhak</b><br>بندِ ضحاک</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=fereydun"><img src="assets/video/key/iraj.webp" alt="Fereydun divides the world" width="100%"></a><br><b>Fereydun divides the world</b><br>بخش کردنِ جهان</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=zal"><img src="assets/video/key/zal.webp" alt="Zal and Rudabeh" width="100%"></a><br><b>Zal and Rudabeh</b><br>زال و رودابه</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=rakhsh"><img src="assets/video/key/rakhsh.webp" alt="Rostam finds Rakhsh" width="100%"></a><br><b>Rostam finds Rakhsh</b><br>رستم و رخش</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=haftkhan"><img src="assets/video/key/khan3.webp" alt="Rostam's seven khans" width="100%"></a><br><b>Rostam's seven khans</b><br>هفت‌خانِ رستم</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=kavus"><img src="assets/video/key/hamavaran.webp" alt="Kavus and Sudabeh" width="100%"></a><br><b>Kavus and Sudabeh</b><br>جنگِ هاماوران</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=flight"><img src="assets/video/key/flight.webp" alt="Kavus flies to the sky" width="100%"></a><br><b>Kavus flies to the sky</b><br>پروازِ کاووس</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=sohrab"><img src="assets/video/key/sohrab.webp" alt="Rostam and Sohrab" width="100%"></a><br><b>Rostam and Sohrab</b><br>رستم و سهراب</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=fire"><img src="assets/video/key/fire.webp" alt="Siavash and the fire" width="100%"></a><br><b>Siavash and the fire</b><br>گذرِ سیاوش از آتش</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=siavash"><img src="assets/video/key/exile.webp" alt="Siavash in exile" width="100%"></a><br><b>Siavash in exile</b><br>سیاوش در توران</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=giv"><img src="assets/video/key/giv.webp" alt="Key Khosrow comes home" width="100%"></a><br><b>Key Khosrow comes home</b><br>آمدنِ کیخسرو</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=akvan"><img src="assets/video/key/akvan.webp" alt="Rostam and Akvan Div" width="100%"></a><br><b>Rostam and Akvan Div</b><br>رستم و اکوانِ دیو</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=bizhan"><img src="assets/video/key/bizhan.webp" alt="Bizhan and Manizheh" width="100%"></a><br><b>Bizhan and Manizheh</b><br>بیژن و منیژه</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=khosrow"><img src="assets/video/key/sea.webp" alt="The hunt for Afrasiab" width="100%"></a><br><b>The hunt for Afrasiab</b><br>جنگِ بزرگِ کیخسرو</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=esfandiar"><img src="assets/video/key/simurgh.webp" alt="Esfandiar's seven khans" width="100%"></a><br><b>Esfandiar's seven khans</b><br>هفت‌خانِ اسفندیار</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=rostam-esfandiar"><img src="assets/video/key/tamarisk.webp" alt="Rostam and Esfandiar" width="100%"></a><br><b>Rostam and Esfandiar</b><br>رستم و اسفندیار</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=shaghad"><img src="assets/video/key/shaghad.webp" alt="The death of Rostam" width="100%"></a><br><b>The death of Rostam</b><br>مرگِ رستم</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=eskandar"><img src="assets/video/key/naphtha.webp" alt="Eskandar's road" width="100%"></a><br><b>Eskandar's road</b><br>راهِ اسکندر</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=worm"><img src="assets/video/key/worm.webp" alt="The worm of Haftvad" width="100%"></a><br><b>The worm of Haftvad</b><br>هفتواد و کرم</td>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=bahram"><img src="assets/video/key/lions.webp" alt="The crown between two lions" width="100%"></a><br><b>The crown between two lions</b><br>تاج میانِ دو شیر</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://honormonood.github.io/shahnameh-map/?story=yazdegerd"><img src="assets/video/key/mill.webp" alt="The last road of Yazdegerd" width="100%"></a><br><b>The last road of Yazdegerd</b><br>آخرین راهِ یزدگرد</td>
+</tr>
+</table>
+
 ## هفت‌خانِ رستم
 
-Rostam rides from Sistan to free Kay Kavus from the White Div. The map follows him from khan to khan and shows a scene and a beyt for each one.
+Rostam rides from Sistan to free Kay Kavus from the White Div. The map follows him from khan to khan and shows an animation and a beyt for each one.
 
-| Khan | | Beyt |
-| --- | --- | --- |
-| 1 | Rakhsh and the lion · رخش و شیر | [سوی رخش رخشان برآمد دمان / چو آتش بجوشید رخش آن زمان](https://ganjoor.net/ferdousi/shahname/kkavoos/sh5#bn18) |
-| 2 | The desert without water · بیابانِ بی‌آب | [بیفتاد رستم بر آن گرم خاک / زبان گشته از تشنگی چاک چاک](https://ganjoor.net/ferdousi/shahname/kkavoos/sh6#bn11) |
-| 3 | The dragon · اژدها | [بمالید گوش اندر آمد شگفت / بلند اژدها را به دندان گرفت](https://ganjoor.net/ferdousi/shahname/kkavoos/sh7#bn40) |
-| 4 | The witch · زنِ جادو | [چو آواز داد از خداوند مهر / دگرگونه‌تر گشت جادو به چهر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh8#bn24) |
-| 5 | Olad · اولاد | [بیفگند رستم کمند دراز / به خم اندر آمد سر سرفراز](https://ganjoor.net/ferdousi/shahname/kkavoos/sh9#bn49) |
-| 6 | Arzhang Div · ارژنگ دیو | [سر و گوش بگرفت و یالش دلیر / سر از تن بکندش به کردار شیر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh10#bn6) |
-| 7 | The White Div · دیوِ سپید | [به تاریکی اندر یکی کوه دید / سراسر شده غار ازو ناپدید](https://ganjoor.net/ferdousi/shahname/kkavoos/sh11#bn21) |
+| Khan | | | Beyt |
+| --- | --- | --- | --- |
+| 1 | [<img src="assets/video/key/khan1.webp" alt="Rakhsh and the lion" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=1) | Rakhsh and the lion<br>رخش و شیر | [سوی رخش رخشان برآمد دمان / چو آتش بجوشید رخش آن زمان](https://ganjoor.net/ferdousi/shahname/kkavoos/sh5#bn18) |
+| 2 | [<img src="assets/video/key/khan2.webp" alt="The desert without water" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=2) | The desert without water<br>بیابانِ بی‌آب | [بیفتاد رستم بر آن گرم خاک / زبان گشته از تشنگی چاک چاک](https://ganjoor.net/ferdousi/shahname/kkavoos/sh6#bn11) |
+| 3 | [<img src="assets/video/key/khan3.webp" alt="The dragon" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=3) | The dragon<br>اژدها | [بمالید گوش اندر آمد شگفت / بلند اژدها را به دندان گرفت](https://ganjoor.net/ferdousi/shahname/kkavoos/sh7#bn40) |
+| 4 | [<img src="assets/video/key/khan4.webp" alt="The witch" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=4) | The witch<br>زنِ جادو | [چو آواز داد از خداوند مهر / دگرگونه‌تر گشت جادو به چهر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh8#bn24) |
+| 5 | [<img src="assets/video/key/khan5.webp" alt="Olad" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=5) | Olad<br>اولاد | [بیفگند رستم کمند دراز / به خم اندر آمد سر سرفراز](https://ganjoor.net/ferdousi/shahname/kkavoos/sh9#bn49) |
+| 6 | [<img src="assets/video/key/khan6.webp" alt="Arzhang Div" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=6) | Arzhang Div<br>ارژنگ دیو | [سر و گوش بگرفت و یالش دلیر / سر از تن بکندش به کردار شیر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh10#bn6) |
+| 7 | [<img src="assets/video/key/khan7.webp" alt="The White Div" width="200">](https://honormonood.github.io/shahnameh-map/?story=haftkhan&khan=7) | The White Div<br>دیوِ سپید | [به تاریکی اندر یکی کوه دید / سراسر شده غار ازو ناپدید](https://ganjoor.net/ferdousi/shahname/kkavoos/sh11#bn21) |
 
 ## رستم و سهراب
 
