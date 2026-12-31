@@ -357,7 +357,7 @@ export const STORIES = [
   ],
   "rider": "rostam",
   "flip": true,
-  "call": "Ride with Rostam"
+  "call": "Ride with Rostam through the seven khans"
  },
  {
   "id": "kavus",
@@ -411,36 +411,230 @@ export const STORIES = [
   "fa": "رستم و سهراب",
   "en": "Rostam and Sohrab",
   "age": "Heroes",
-  "art": [
-   "rostam",
-   60.0,
-   32.3,
-   140
-  ],
-  "intro": "A father and a son who have never met are sent to war against each other.",
+  "intro": "Rostam leaves Samangan before his son is born. Years later the two meet in a war, and neither knows the other. The poem puts the fight in front of the White Fort. The scenes are spread along the road home so that each one can be seen.",
   "routes": [
    [
     {
      "p": "samangan",
-     "t": "Rakhsh is stolen. Rostam follows his tracks here and marries Tahmineh. Sohrab is born after he leaves."
+     "step": 0,
+     "t": "Rostam looks for Rakhsh here and marries Tahmineh. Sohrab is born after he leaves."
     },
     {
      "p": "sepid",
-     "t": "Sohrab marches on Iran to find his father, and takes the White Fort."
-    }
-   ],
-   [
-    {
-     "p": "zabol",
-     "t": "Kavus calls for Rostam, who spends three days drinking before he sets out.",
+     "step": 3,
+     "t": "Sohrab takes the fort. He and Rostam fight in front of it without knowing each other.",
      "v": null
     },
     {
-     "p": "sepid",
-     "t": "They fight before the Iranian camp without knowing each other. Rostam sees the bead he left for his child only after he has stabbed him.",
+     "p": "zabol",
+     "step": 8,
+     "t": "Rostam brings the coffin of his son home.",
      "v": null
     }
    ]
+  ],
+  "marks": [
+   0,
+   3,
+   8
+  ],
+  "riders": [
+   [
+    0,
+    "rostam"
+   ],
+   [
+    1.5,
+    "sohrab"
+   ],
+   [
+    4.5,
+    "rostam"
+   ]
+  ],
+  "rider": "sohrab",
+  "flip": true,
+  "call": "The father and the son who did not know each other",
+  "words": {
+   "unit": "Part",
+   "before": "The beginning",
+   "after": "The end",
+   "go": "Continue",
+   "again": "Start again"
+  },
+  "trip": [
+   {
+    "fa": "آغازِ داستان",
+    "fb": "دزدیده شدنِ رخش",
+    "en": "Rakhsh is stolen",
+    "t": "Rostam falls asleep after a hunt near the border of Turan, and riders steal his horse. He walks to Samangan to find him.",
+    "v": [
+     "sohrab/sh2",
+     19,
+     "غمی گشت چون بارگی را نیافت",
+     "سراسیمه سوی سمنگان شتافت",
+     "He grieved when he could not find his horse, and hurried, bewildered, toward Samangan."
+    ]
+   },
+   {
+    "fa": "پردهٔ نخست",
+    "fb": "مهرهٔ رستم",
+    "en": "The bead",
+    "art": "soh1",
+    "at": [
+     0,
+     -1
+    ],
+    "t": "He marries Tahmineh, the king's daughter, and gets Rakhsh back. Before he leaves, he gives her a bead. If they have a son, the boy must wear it on his arm.",
+    "v": [
+     "sohrab/sh4",
+     41,
+     "ور ایدونک آید ز اختر پسر",
+     "ببندش ببازو نشان پدر",
+     "And if the stars bring you a son, tie it on his arm as the sign of his father."
+    ]
+   },
+   {
+    "fa": "پردهٔ دوم",
+    "fb": "نامِ پدر",
+    "en": "Who is my father?",
+    "art": "soh2",
+    "at": [
+     0,
+     1
+    ],
+    "t": "At ten years old no one can fight Sohrab. Tahmineh tells him that Rostam is his father, and he raises an army to make Rostam king of Iran.",
+    "v": [
+     "sohrab/sh5",
+     12,
+     "تو پور گو پیلتن رستمی",
+     "ز دستان سامی و از نیرمی",
+     "You are the son of the mighty Rostam; you come from Dastan, son of Sam, and from Neyram."
+    ]
+   },
+   {
+    "fa": "پردهٔ سوم",
+    "fb": "گردآفرید",
+    "en": "Gordafarid",
+    "art": "soh3",
+    "at": [
+     0,
+     -1
+    ],
+    "t": "At the White Fort he captures its guard, Hojir. Then Gordafarid rides out in armour to fight him. When her helmet comes off, he sees that she is a woman. She escapes into the fort by a trick.",
+    "v": [
+     "sohrab/sh7",
+     31,
+     "رها شد ز بند زره موی اوی",
+     "درفشان چو خورشید شد روی اوی",
+     "Her hair came free from the bonds of her armour, and her face shone like the sun."
+    ]
+   },
+   {
+    "fa": "پردهٔ چهارم",
+    "fb": "نبردِ نخست",
+    "en": "The first day",
+    "art": "soh4",
+    "at": [
+     -1,
+     0
+    ],
+    "t": "Sohrab asks him: are you Rostam? Rostam hides his name. They fight until their swords break and their maces bend, and nobody wins.",
+    "v": [
+     "sohrab/sh14",
+     53,
+     "چنین داد پاسخ که رستم نیم",
+     "هم از تخمهٔ سام نیرم نیم",
+     "He answered: I am not Rostam, and I am not of the family of Sam, son of Neyram."
+    ]
+   },
+   {
+    "fa": "پردهٔ پنجم",
+    "fb": "مرگِ سهراب",
+    "en": "The death of Sohrab",
+    "art": "soh5",
+    "at": [
+     1,
+     0
+    ],
+    "clip": "sohrab",
+    "secs": 15,
+    "alt": "Animation: Rostam and Sohrab charge on horseback and their maces meet. They wrestle, Rostam throws Sohrab down and strikes him with a dagger. Sohrab shows the bead on his arm, and Rostam takes his dying son in his arms.",
+    "t": "In the first wrestling match Sohrab throws Rostam but lets him live. In the second, Rostam throws Sohrab and stabs him at once. Dying, Sohrab says that his father Rostam will avenge him. Then Rostam sees his own bead on the boy's arm.",
+    "v": [
+     "sohrab/sh18",
+     34,
+     "چو بگشاد خفتان و آن مهره دید",
+     "همه جامه بر خویشتن بردرید",
+     "When he opened the armour and saw that bead, he tore all the clothes on his body."
+    ]
+   },
+   {
+    "fa": "پردهٔ ششم",
+    "fb": "نوشدارو",
+    "en": "The nushdaru",
+    "art": "soh6",
+    "at": [
+     -1,
+     0
+    ],
+    "clip": "nushdaru",
+    "secs": 10,
+    "alt": "Animation: Goudarz begs King Kavus for the medicine and the king refuses. Rostam rides to the king himself, but a messenger stops him with the news that Sohrab is dead.",
+    "t": "Nushdaru is a medicine that heals the wounded, and Kay Kavus has it. He refuses to give it, because he is afraid of a father and a son like these together. Rostam sets out to ask him, but a man comes after him with the news: Sohrab is dead.",
+    "v": [
+     "sohrab/sh19",
+     5,
+     "ازان نوشدارو که در گنج تست",
+     "کجا خستگان را کند تن درست",
+     "Of that nushdaru which is in your treasury, which makes the wounded whole,"
+    ]
+   },
+   {
+    "fa": "پردهٔ هفتم",
+    "fb": "چهل روز بر دوش",
+    "en": "Forty days",
+    "art": "soh7",
+    "at": [
+     1,
+     0
+    ],
+    "clip": "forty-days",
+    "secs": 12,
+    "alt": "Animation: Rostam carries the body of Sohrab on his shoulders through a spring meadow and a snowy mountain pass. At a river an old woman washes a black cloth that stays black. He lays his son down and covers his face.",
+    "note": [
+     "A folk tale, not in Ferdowsi. The beyt is from the poem.",
+     "https://www.cgie.org.ir/fa/article/246750/"
+    ],
+    "t": "This scene is not in the poem. Folk storytellers say that Rostam carried Sohrab on his shoulders for forty days, because then his son would live again. On the last day he met someone washing a black cloth to make it white, and he saw that he was doing the same. The beyt is from his mourning in the poem.",
+    "v": [
+     "sohrab/sh20",
+     8,
+     "کرا آمد این پیش کامد مرا",
+     "بکشتم جوانی به پیران سرا",
+     "To whom has such a thing come as came to me? I have killed a young man in my old age."
+    ]
+   },
+   {
+    "fa": "بازگشت به سیستان",
+    "fb": "پایانِ راه",
+    "en": "The way home",
+    "art": "soh8",
+    "at": [
+     1,
+     0
+    ],
+    "t": "Rostam walks before the coffin, back to Sistan. His father Zal gets down from his horse, and the whole country mourns with them.",
+    "v": [
+     "sohrab/sh21",
+     27,
+     "یکی داستانست پر آب چشم",
+     "دل نازک از رستم آید بخشم",
+     "It is a story full of tears; a tender heart grows angry with Rostam."
+    ],
+    "size": 0.8,
+    "dy": 0.22
+   }
   ]
  },
  {
@@ -739,7 +933,7 @@ export const STORIES = [
   "rider": "esfandiar",
   "tripLeg": 1,
   "lean": 0,
-  "call": "Ride with Esfandiar",
+  "call": "Ride with Esfandiar through the seven khans",
   "trip": [
    {
     "fa": "آغازِ راه",
@@ -823,7 +1017,9 @@ export const STORIES = [
      "نماند ایچ سیمرغ را زیب و فر",
      "It struck those blades with both feet and both wings; nothing was left of the Simurgh's beauty and glory."
     ],
-    "fb": "سیمرغ"
+    "fb": "سیمرغ",
+    "secs": 5,
+    "alt": "Animation: the Simurgh dives onto the wagon and its blades, falls, and Esfandiar rises from the chest with his sword while the two chicks fly away."
    },
    {
     "fa": "خانِ ششم",

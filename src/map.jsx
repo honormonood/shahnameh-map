@@ -14,17 +14,16 @@ const LCC = (() => {
 PLACES.forEach((p) => { p.xy = LCC(p.lon, p.lat); p.sxy = p.at ? LCC(p.at[0], p.at[1]) : p.xy; }); // at: where a road stops when the name itself is a whole country
 const REALM = { iran: 104, turan: 92, rum: 74, chin: 74, hind: 84, tazian: 44, hamavaran: 42, makran: 40, mesr: 56, barbar: 38, khazar: 46, saqlab: 38 };
 // paintings on the open map: [image, lon, lat of the foot, width in map units, place it opens]
-const ART = [['simurgh', 50.95, 38.55, 200, 'alborz'], ['ship', 62.4, 18.9, 165, 'zereh'], ['elephant', 80.6, 20.3, 160, 'hind'], ['fortress', 63.6, 41.7, 150, 'ruyin'], ['ctesiphon', 40.9, 31.0, 165, 'ctesiphon'], ['cypress', 60.5, 32.7, 92, 'kashmar'], ['rostam', 59.6, 28.6, 130, 'story:haftkhan'], ['esfandiar', 72.2, 36.3, 112, 'story:esfandiar']];
-const ASPECT = {"simurgh": 1.0428, "rostam": 0.9305, "div": 0.9263, "damavand": 1.0568, "fortress": 0.9716, "ship": 1.0152, "elephant": 1.0682, "ctesiphon": 0.6427, "cypress": 1.2925, "khan1": 0.7876, "khan2": 0.7125, "khan3": 1.0601, "khan4": 0.8285, "khan5": 0.6313, "khan6": 0.903, "khan7": 0.9024, "khan8": 0.9496, "esf1": 0.751, "esf2": 0.6557, "esf3": 0.7808, "esf4": 0.822, "esf5": 1.0164, "esf6": 0.9577, "esf7": 0.6579, "esf8": 0.9818, "esfandiar": 1.1333};
+const ART = [['simurgh', 50.95, 38.55, 200, 'alborz'], ['ship', 62.4, 18.9, 165, 'zereh'], ['elephant', 80.6, 20.3, 160, 'hind'], ['fortress', 63.6, 41.7, 150, 'ruyin'], ['ctesiphon', 40.9, 31.0, 165, 'ctesiphon'], ['cypress', 60.5, 32.7, 92, 'kashmar'], ['rostam', 59.6, 28.6, 130, 'story:haftkhan'], ['esfandiar', 72.2, 36.3, 112, 'story:esfandiar'], ['sohrab', 66.2, 33.3, 112, 'story:sohrab']];
+const ASPECT = {"simurgh": 1.0428, "rostam": 0.9305, "div": 0.9263, "damavand": 1.0568, "fortress": 0.9716, "ship": 1.0152, "elephant": 1.0682, "ctesiphon": 0.6427, "cypress": 1.2925, "khan1": 0.7876, "khan2": 0.7125, "khan3": 1.0601, "khan4": 0.8285, "khan5": 0.6313, "khan6": 0.903, "khan7": 0.9024, "khan8": 0.9496, "esf1": 0.751, "esf2": 0.6557, "esf3": 0.7808, "esf4": 0.822, "esf5": 1.0164, "esf6": 0.9577, "esf7": 0.6579, "esf8": 0.9818, "esfandiar": 1.1333, "soh1": 0.9522, "soh2": 0.803, "soh3": 0.7747, "soh4": 0.826, "soh5": 0.8489, "soh6": 0.8947, "soh7": 1.2149, "soh8": 0.534, "sohrab": 1.0643};
 const INK = '#24142E', PAPER = '#FFF8EA', LAPIS = '#1B3476', RED = '#C42F1D', NAST = '"Noto Nastaliq Urdu"', MARK = '"Markazi Text"';
 const HOME = [58, 33.5];
 STORIES.forEach((s) => {
   s.legs = []; let num = 0; s.list = [];
   (s.routes || []).forEach((r, ri) => r.forEach((st, i) => {
     const cont = i === 0 && ri > 0 && s.id === 'khosrow' && st.p === s.routes[ri - 1][s.routes[ri - 1].length - 1].p;
-    const again = s.id === 'sohrab' && ri === 1 && st.p === 'sepid';
     if (!cont) num += 1;
-    s.list.push({ ...st, num, ri, key: ri + '-' + i, again });
+    s.list.push({ ...st, num, ri, key: ri + '-' + i });
     if (i) {
       const A = BY[r[i - 1].p].sxy, B = BY[st.p].sxy, dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, bend = L > 1300 ? 0.1 : 0.15;
       const C = [(A[0] + B[0]) / 2 + dy * bend, (A[1] + B[1]) / 2 - dx * bend], pts = [];
@@ -34,19 +33,23 @@ STORIES.forEach((s) => {
   }));
   if (s.stops) s.stops.forEach((st, i) => s.list.push({ ...st, num: i + 1, ri: 0, key: 's' + i }));
   s.total = s.legs.reduce((a, l) => a + l.len, 0);
+  // marks: the journey step at each stop of the road, when a journey runs over more than one leg
+  if (s.marks) { const pts = []; s.legs.forEach((l, j) => { const n = (s.marks[j + 1] - s.marks[j]) * 6; for (let q = j ? 1 : 0; q <= n; q++) { const f = q / n * 48, i = Math.min(47, Math.floor(f)), u = f - i; pts.push([0, 1].map((a) => l.pts[i][a] + (l.pts[i + 1][a] - l.pts[i][a]) * u)); } }); s.road = { pts, len: s.total }; }
 });
 const CERT = { known: 'Known', approx: 'Approximate, or placed by tradition', open: 'Unknown or disputed' };
 const verseUrl = (v) => 'https://ganjoor.net/ferdousi/shahname/' + v[0] + '#bn' + v[1];
-// the two journeys of seven khans: step 0 is the start, 1 to 7 the khans, 8 the end
-const TRIPS = STORIES.filter((s) => s.trip), LAST = 8, legOf = (s) => s.legs[s.tripLeg || 0], REACH = Math.max(...TRIPS.map((s) => legOf(s).len));
+// the journeys that can be ridden: step 0 is the start, 1 to 7 the khans or parts, 8 the end
+const TRIPS = STORIES.filter((s) => s.trip), LAST = 8, legOf = (s) => s.road || s.legs[s.tripLeg || 0], REACH = Math.max(...TRIPS.map((s) => legOf(s).len));
+const riderOf = (s, t) => s.riders ? s.riders.filter((r) => r[0] <= t + 0.001).pop()[1] : s.rider;
+const WORDS = { unit: 'Khan', before: 'Before the first khan', after: 'After the seventh khan', go: 'Ride on', again: 'Ride again' }, wordsOf = (s) => s.words || WORDS;
 // the state lives in the query string; an HTML previewer uses that for the page address, so there it lives after the #
 const HASHED = /^\?https?:/.test(window.location.search);
 const params = () => new URLSearchParams(HASHED ? window.location.hash.slice(1) : window.location.search);
 const address = (q) => { const u = new URL(window.location.href); if (HASHED) u.hash = q.toString(); else u.search = q.toString(); return u.toString(); };
-const readKhan = () => { const q = params(), n = Number(q.get('khan')); return TRIPS.some((s) => s.id === q.get('story')) && n >= 1 && n <= LAST ? Math.floor(n) : 0; };
-const writeKhan = (n) => { const q = params(); if (n) q.set('khan', n); else q.delete('khan'); window.history.replaceState(window.history.state, '', address(q)); };
+const readKhan = () => { const q = params(), n = Number(q.get('khan') || q.get('part')); return TRIPS.some((s) => s.id === q.get('story')) && n >= 1 && n <= LAST ? Math.floor(n) : 0; };
+const writeKhan = (n) => { const q = params(), s = TRIPS.find((x) => x.id === q.get('story')); q.delete('khan'); q.delete('part'); if (n && s) q.set(wordsOf(s).unit.toLowerCase(), n); window.history.replaceState(window.history.state, '', address(q)); };
 const readUrl = () => { const q = params(); const s = q.get('story'), p = q.get('place'); return s && STORIES.some((x) => x.id === s) ? { type: 'story', id: s } : p && BY[p] ? { type: 'place', id: p } : null; };
-const writeUrl = (sel, push) => { const q = params(); q.delete('story'); q.delete('place'); q.delete('khan'); if (sel) q.set(sel.type, sel.id); window.history[push ? 'pushState' : 'replaceState'](push ? { shahnameh: 1 } : window.history.state, '', address(q)); };
+const writeUrl = (sel, push) => { const q = params(); q.delete('story'); q.delete('place'); q.delete('khan'); q.delete('part'); if (sel) q.set(sel.type, sel.id); window.history[push ? 'pushState' : 'replaceState'](push ? { shahnameh: 1 } : window.history.state, '', address(q)); };
 
 function paint(ctx, o) {
   const { w, h, v, A, lang, modern, sel, stop, hover, prog, ui, all, ride, trip } = o, k = v.k, S = (p) => [p[0] * k + v.x, p[1] * k + v.y];
@@ -101,18 +104,19 @@ function paint(ctx, o) {
     const at = (t) => { const f = Math.max(0, Math.min(48, t * 48 / LAST)), i = Math.min(47, Math.floor(f)), u = f - i; return S([P[i][0] + (P[i + 1][0] - P[i][0]) * u, P[i][1] + (P[i + 1][1] - P[i][1]) * u]); };
     const road = (a, b, col, lw, dash) => { ctx.beginPath(); for (let i = 0, n = Math.max(1, Math.ceil((b - a) * 8)); i <= n; i++) { const q = at(a + (b - a) * i / n); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.strokeStyle = col; ctx.lineWidth = lw * ui; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
     ctx.lineCap = ctx.lineJoin = 'round';
-    story.legs.forEach((l) => { if (l === leg) return; [['rgba(255,248,234,.92)', 6], [RED, 2.4]].forEach(([col, lw]) => { ctx.beginPath(); l.pts.forEach((p, i) => { const q = S(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.strokeStyle = col; ctx.lineWidth = lw * ui; ctx.stroke(); }); });
+    story.legs.forEach((l) => { if (l === leg || story.road) return; [['rgba(255,248,234,.92)', 6], [RED, 2.4]].forEach(([col, lw]) => { ctx.beginPath(); l.pts.forEach((p, i) => { const q = S(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.strokeStyle = col; ctx.lineWidth = lw * ui; ctx.stroke(); }); });
     road(0, LAST, 'rgba(255,248,234,.92)', 7); road(0, LAST, RED, 2.6, [0.1, 7 * ui]); if (ride > 0) road(0, ride, RED, 3.4);
-    const rw = Math.max(38 * ui, Math.min(86 * ui, gap * 0.64));
+    const rw = Math.max(38 * ui, Math.min(86 * ui, gap * 0.64)), who = riderOf(story, ride), rh = rw * ASPECT[who], shots = [];
     story.trip.forEach((s, i) => {
       const im = s.art && A.art[s.art], q = at(i); boxes.push([q[0] - 12 * ui, q[1] - 12 * ui, q[0] + 12 * ui, q[1] + 12 * ui]); placed.push({ id: 'khan:' + i, pt: q });
       const seen = lim((ride - i + 0.35) / 0.35); if (!im || !seen) return;
-      const near = lim(1 - Math.abs(ride - i) * 1.6), small = Math.min(128 * ui, gap * (tall ? 1.85 : 1.28)), pw = small + (Math.min(236 * ui, gap * 1.8) - small) * near, ph = pw * ASPECT[s.art], side = i % 2 ? 1 : -1;
-      const cx = q[0] + side * (pw / 2 + rw / 2 + 6 * ui), cy = q[1] - (tall ? 0 : side * ph * 0.16) - (i === LAST ? ph * 0.3 : 0);
-      ctx.globalAlpha = seen; ctx.drawImage(im, cx - pw / 2, cy - ph / 2, pw, ph); ctx.globalAlpha = 1;
-      const b = [cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2]; boxes.push(b); placed.push({ id: 'khan:' + i, b });
+      const near = lim(1 - Math.abs(ride - i) * 1.6), small = Math.min(128 * ui, gap * (tall ? 1.85 : 1.28)), pw = (small + (Math.min(236 * ui, gap * 1.8) - small) * near) * (s.size || 1), ph = pw * ASPECT[s.art], side = i % 2 ? 1 : -1, to = s.at;
+      const cx = q[0] + (to ? to[0] : side) * (pw / 2 + rw / 2 + 6 * ui), cy = to ? q[1] + (to[1] > 0 ? ph / 2 + 17 * ui : to[1] < 0 ? -(ph / 2 + 15 * ui + rh * near) : 0) : q[1] - (tall ? 0 : side * ph * 0.16) - (i === LAST ? ph * 0.3 : 0), drop = (s.dy || 0) * ph;
+      shots.push([near, () => { ctx.globalAlpha = seen; ctx.drawImage(im, cx - pw / 2, cy + drop - ph / 2, pw, ph); ctx.globalAlpha = 1; }]);
+      const b = [cx - pw / 2, cy + drop - ph / 2, cx + pw / 2, cy + drop + ph / 2]; boxes.push(b); placed.push({ id: 'khan:' + i, b });
     });
-    const im = A.art[story.rider], q = at(ride), rh = rw * ASPECT[story.rider], bob = Math.abs(Math.sin(ride * Math.PI * 7)) * 4 * ui, foot = q[1] - 8 * ui;
+    shots.sort((a, b) => a[0] - b[0]).forEach((s) => s[1]()); // the scene of the present step lies on top
+    const im = A.art[who], q = at(ride), bob = Math.abs(Math.sin(ride * Math.PI * 7)) * 4 * ui, foot = q[1] - 8 * ui;
     ctx.save(); ctx.translate(q[0], foot - bob); if (story.flip) ctx.scale(-1, 1); ctx.drawImage(im, -rw / 2, -rh, rw, rh); ctx.restore(); boxes.push([q[0] - rw / 2, foot - rh, q[0] + rw / 2, foot]);
     badges = () => story.trip.forEach((s, i) => {
       if (!i || i === LAST) return; const p = at(i), done = ride >= i - 0.05, r = (i === trip ? 13 : 10.5) * ui;
@@ -196,7 +200,8 @@ const CLIPS = {};
 const loadClip = (url) => { if (!CLIPS[url]) CLIPS[url] = fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(new Blob([b], { type: 'video/mp4' }))).catch((e) => { delete CLIPS[url]; throw e; }); return CLIPS[url]; };
 
 function Clip({ base, name, label, calm }) {
-  const ref = React.useRef(null), [src, setSrc] = React.useState(''), [state, setState] = React.useState('wait');
+  const ref = React.useRef(null), [src, setSrc] = React.useState(''), [state, setState] = React.useState('wait'), [slow, setSlow] = React.useState(false);
+  React.useEffect(() => { const id = setTimeout(() => setSlow(true), 1200); return () => clearTimeout(id); }, []);
   React.useEffect(() => { let dead = false; loadClip(base + 'video/' + name + '.mp4').then((u) => { if (!dead) setSrc(u); }).catch(() => { if (!dead) setState('error'); }); return () => { dead = true; }; }, [base, name]);
   React.useEffect(() => { if (!src) return; if (calm) { setState('ready'); return; } const id = setTimeout(() => { const v = ref.current; if (v) v.play().catch(() => setState('ready')); }, 900); return () => clearTimeout(id); }, [src]);
   const toggle = () => { const v = ref.current; if (!v || !src) return; if (v.ended) v.currentTime = 0; if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
@@ -210,6 +215,7 @@ function Clip({ base, name, label, calm }) {
         {idle && <button type="button" onClick={toggle} className={pill} style={look}>{icon(state === 'ended' ? 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5' : 'M8 5.5v13l10-6.5z')}{state === 'ended' ? 'Play again' : 'Play'}</button>}
         {src && <button type="button" onClick={large} aria-label="Play the animation on the full screen" title="Full screen" className={pill + ' !px-2'} style={look}>{icon('M5 9V5h4M19 9V5h-4M5 15v4h4M19 15v4h-4')}</button>}
       </div>
+      {slow && !src && state === 'wait' && <div aria-live="polite" className="absolute left-2 bottom-2 h-8 px-3 rounded-full inline-flex items-center text-[13px]" style={look}>Loading the animation</div>}
       {state === 'error' && <div role="status" className="absolute left-2 bottom-2 h-8 px-3 rounded-full inline-flex items-center text-[13px]" style={look}>The animation could not load</div>}
     </div>
   );
@@ -275,7 +281,7 @@ export default function ShahnamehMap() {
     const s = STORIES.find((x) => live.current.sel && x.id === live.current.sel.id && x.trip) || TRIPS[0], leg = legOf(s), z = REACH / leg.len;
     const [x0, y0, x1, y1] = room(), P = leg.pts, rw = x1 - x0, rh = y1 - y0;
     if (i === 0 || i === LAST) { const xs = P.map((p) => p[0]), ys = P.map((p) => p[1]), a = [Math.min(...xs), Math.min(...ys)], b = [Math.max(...xs), Math.max(...ys)], px = Math.min(105, rw * 0.13), k = Math.min(1.9 * z, (rw - 2 * px) / (b[0] - a[0]), (rh - 150) / (b[1] - a[1])); return clampV({ k, x: (x0 + x1) / 2 - (a[0] + b[0]) / 2 * k, y: (y0 + y1) / 2 + 14 - (a[1] + b[1]) / 2 * k }); }
-    const k = z * Math.min(2.7, Math.max(1.75, rw / 255)), p = P[i * 48 / LAST], side = i % 2 ? 1 : -1; return clampV({ k, x: (x0 + x1) / 2 - side * Math.min(110, rw * 0.17) - p[0] * k, y: (y0 + y1) / 2 + 12 - p[1] * k });
+    const k = z * Math.min(2.7, Math.max(1.75, rw / 255)), p = P[i * 48 / LAST], to = s.trip[i].at || [i % 2 ? 1 : -1, 0]; return clampV({ k, x: (x0 + x1) / 2 - to[0] * Math.min(110, rw * 0.17) - p[0] * k, y: (y0 + y1) / 2 + 12 - (to[1] < 0 ? -1.25 : to[1]) * Math.min(96, rh * 0.17) - p[1] * k });
   };
   const travel = (i) => { const n = Math.max(0, Math.min(LAST, i)), from = ride.current; live.current.trip = n; setTrip(n); writeKhan(n); fly(tripView(n), 1100 + 850 * Math.min(2.6, Math.abs(n - from)), (e) => { ride.current = from + (n - from) * e; }); };
   const goTo = (i) => { setPlaying(false); travel(i); if (!live.current.roomy && panelRef.current) panelRef.current.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); };
@@ -302,8 +308,9 @@ export default function ShahnamehMap() {
   }, [selKey, ready]);
   React.useEffect(() => {
     if (!playing || !ready) return; if (trip >= LAST) { setPlaying(false); return; }
-    const id = setTimeout(() => travel(trip + 1), !trip ? 4200 : story && story.trip && story.trip[trip].clip ? 13000 : 9000); return () => clearTimeout(id);
+    const id = setTimeout(() => travel(trip + 1), !trip ? 4200 : story && story.trip && story.trip[trip].clip ? story.trip[trip].secs * 1000 + 8000 : 9000); return () => clearTimeout(id);
   }, [playing, trip, ready]);
+  React.useEffect(() => { const n = story && story.trip && trip > 0 && story.trip[trip + 1]; if (n && n.clip && store.url) loadClip(store.url + 'video/' + n.clip + '.mp4').catch(() => {}); }, [selKey, trip, store.url]);
   React.useEffect(() => { const f = () => { if (document.hidden) setPlaying(false); }; document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   React.useEffect(() => { const el = panelRef.current, row = roomy && el && el.querySelector('[data-step="' + trip + '"]'); if (!row) return; const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); if (b.top < a.top + 8 || b.bottom > a.bottom - 8) el.scrollTo({ top: el.scrollTop + b.top - a.top - a.height * 0.35, behavior: calm() ? 'auto' : 'smooth' }); }, [trip, roomy]);
   React.useEffect(() => { ask(); }, [lang, modern, stop, ready, dark, trip]);
@@ -327,7 +334,7 @@ export default function ShahnamehMap() {
       if (P.size === 1) { const dx = p[0] - o[0], dy = p[1] - o[1]; if (!moved && Math.hypot(dx, dy) < 4) return; if (!moved) setPlaying(false); moved = true; el.style.cursor = 'grabbing'; const v = view.current; view.current = clampV({ k: v.k, x: v.x + dx, y: v.y + dy }); P.set(e.pointerId, p); ask(); }
       else { P.set(e.pointerId, p); moved = true; const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch); pinch = d; }
     };
-    const up = (e) => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); pinch = 0; el.style.cursor = 'grab'; if (!moved && e.type === 'pointerup') { const p = at(e), n = pick(p[0], p[1]); if (n && n.startsWith('khan:')) goTo(Number(n.slice(5))); else if (n && n.startsWith('story:')) open({ type: 'story', id: n.slice(6) }); else if (n) { const s = live.current.sel && live.current.sel.type === 'story' && STORIES.find((x) => x.id === live.current.sel.id), st = s && s.list.find((x) => x.p === n); if (st && s.trip && st.p === s.list[s.tripLeg || 0].p) goTo(0); else if (st && s.trip && st === s.list[s.list.length - 1]) goTo(LAST); else if (st && s.trip) open({ type: 'place', id: n }); else if (st) setStop(st.key); else open({ type: 'place', id: n }); } } };
+    const up = (e) => { if (!P.has(e.pointerId)) return; P.delete(e.pointerId); pinch = 0; el.style.cursor = 'grab'; if (!moved && e.type === 'pointerup') { const p = at(e), n = pick(p[0], p[1]); if (n && n.startsWith('khan:')) goTo(Number(n.slice(5))); else if (n && n.startsWith('story:')) open({ type: 'story', id: n.slice(6) }); else if (n) { const s = live.current.sel && live.current.sel.type === 'story' && STORIES.find((x) => x.id === live.current.sel.id), st = s && s.list.find((x) => x.p === n); if (st && st.step != null) goTo(st.step); else if (st && s.trip && st.p === s.list[s.tripLeg || 0].p) goTo(0); else if (st && s.trip && st === s.list[s.list.length - 1]) goTo(LAST); else if (st && s.trip) open({ type: 'place', id: n }); else if (st) setStop(st.key); else open({ type: 'place', id: n }); } } };
     const leave = () => { if (hoverRef.current) { hoverRef.current = null; ask(); } };
     const wheel = (e) => { e.preventDefault(); e.stopPropagation(); setPlaying(false); const p = at(e); zoomAt(p[0], p[1], Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : e.ctrlKey ? 0.012 : 0.0018))); };
     const dbl = (e) => { const p = at(e); zoomAt(p[0], p[1], 1.6); }, touch = (e) => e.stopPropagation();
@@ -363,36 +370,37 @@ export default function ShahnamehMap() {
       <div className="px-2.5 pt-1">
         <h1 className="m-0" style={{ color: c.text }}><span dir="rtl" lang="fa" className="block text-left" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 30, lineHeight: 2.3 }}>جهانِ شاهنامه</span><span className="block text-[15px] font-medium">The world of the Shahnameh</span></h1>
         <p className="m-0 mt-1.5 mb-4 text-[13px] leading-[1.5]" style={{ color: c.mute }}>{PLACES.length} places from Ferdowsi's poem on the real terrain, with {STORIES.length} of its stories.</p>
-        <div className="mb-4 p-1.5" style={leaf}>{TRIPS.map((s, i) => <button key={s.id} type="button" onClick={() => open({ type: 'story', id: s.id })} className={btn + ' w-full rounded-lg pl-2 pr-3 py-1.5 flex items-center gap-3 text-left hover:bg-[rgba(27,52,118,.07)]'} style={{ outlineColor: LAPIS, borderTop: i ? '1px solid rgba(217,178,76,.55)' : 0, borderRadius: i ? '0 0 9px 9px' : '9px 9px 0 0' }}><span className="shrink-0 w-[66px] flex justify-center">{Img(s.rider, 'h-[60px] w-auto')}</span><span className="min-w-0"><span dir="rtl" lang="fa" className="block text-left" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 17, lineHeight: 2.1, color: RED }}>{s.fa}</span><span className="block text-[14px] font-medium leading-snug">{s.call} through the seven khans</span></span></button>)}</div>
+        <div className="mb-4 p-1.5" style={leaf}>{TRIPS.map((s, i) => <button key={s.id} type="button" onClick={() => open({ type: 'story', id: s.id })} className={btn + ' w-full rounded-lg pl-2 pr-3 py-1.5 flex items-center gap-3 text-left hover:bg-[rgba(27,52,118,.07)]'} style={{ outlineColor: LAPIS, borderTop: i ? '1px solid rgba(217,178,76,.55)' : 0, borderRadius: i ? '0 0 9px 9px' : '9px 9px 0 0' }}><span className="shrink-0 w-[66px] flex justify-center">{Img(s.rider, 'h-[60px] w-auto')}</span><span className="min-w-0"><span dir="rtl" lang="fa" className="block text-left" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 17, lineHeight: 2.1, color: RED }}>{s.fa}</span><span className="block text-[14px] font-medium leading-snug">{s.call}</span></span></button>)}</div>
         {Seg(tab, setTab, [['stories', 'Stories'], ['places', 'Places']], 'List')}
       </div>
       {tab === 'stories' ? ['Myth', 'Heroes', 'History'].map((age) => <section key={age} className="mt-4"><h2 className="m-0 px-2.5 mb-1 text-[13px] font-medium" style={{ color: c.mute }}>{{ Myth: 'The age of myth', Heroes: 'The age of heroes', History: 'The age of history' }[age]}</h2><ul className="m-0 p-0 list-none">{STORIES.filter((s) => s.age === age && !s.trip).map((s) => Row(s.id, false, () => open({ type: 'story', id: s.id }), <><span className="text-[14px] font-medium" style={{ color: c.text }}>{s.en}</span><span dir="rtl" lang="fa" className="shrink-0" style={{ fontFamily: MARK, fontSize: 17, color: c.mute }}>{s.fa}</span></>))}</ul></section>)
         : <section className="mt-3"><div className="px-2.5"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in English or فارسی" aria-label="Search places" className="w-full h-10 rounded-full px-4 text-[14px] bg-transparent outline-none focus-visible:outline focus-visible:outline-2" style={{ color: c.text, boxShadow: '0 0 0 1px ' + c.line, outlineColor: c.accent }} /></div><ul className="m-0 mt-2 p-0 list-none">{found.map((p) => Row(p.id, false, () => open({ type: 'place', id: p.id }), <><span className="text-[14px] font-medium" style={{ color: c.text }}>{p.en}</span><span dir="rtl" lang="fa" className="shrink-0" style={{ fontFamily: MARK, fontSize: 17, color: c.mute }}>{p.fa}</span></>))}</ul>{!found.length && <p className="px-2.5 text-[13px]" style={{ color: c.mute }}>No place matches “{q}”.</p>}</section>}
       <section className="mt-5 px-2.5 pb-3 text-[13px] leading-[1.55]" style={{ color: c.mute }}>
         <button type="button" onClick={() => setAbout(!about)} aria-expanded={about} className={btn + ' underline underline-offset-2'} style={{ color: c.accent, outlineColor: c.accent }}>{about ? 'Hide sources and limits' : 'Sources and limits'}</button>
-        {about && <div className="mt-2 space-y-2"><p className="m-0">Names, verses and counts come from Ganjoor's text of the Shahnameh, 49,610 couplets. Counts include derived forms, so ایران also counts ایرانیان. Other editions differ. The English lines are plain translations made for this map.</p><p className="m-0">Only the Jeyhun is a border the poem states. The other edges between the realms are soft on purpose, and they mix the poem's different ages.</p><p className="m-0">Modern identifications follow common scholarship, including Encyclopaedia Iranica on Kangdez and the Brazen Fort. A name with ؟ is a guess or a legend. Roads join the stops the poem names; the line between them is drawn, not recorded.</p><p className="m-0">Terrain is from public elevation data and coastlines are from Natural Earth. The Aral Sea has its old, larger size. The small paintings and the animation are AI-made in the manner of Safavid miniatures.</p></div>}
+        {about && <div className="mt-2 space-y-2"><p className="m-0">Names, verses and counts come from Ganjoor's text of the Shahnameh, 49,610 couplets. Counts include derived forms, so ایران also counts ایرانیان. Other editions differ. The English lines are plain translations made for this map.</p><p className="m-0">Only the Jeyhun is a border the poem states. The other edges between the realms are soft on purpose, and they mix the poem's different ages.</p><p className="m-0">Modern identifications follow common scholarship, including Encyclopaedia Iranica on Kangdez and the Brazen Fort. A name with ؟ is a guess or a legend. Roads join the stops the poem names; the line between them is drawn, not recorded.</p><p className="m-0">Terrain is from public elevation data and coastlines are from Natural Earth. The Aral Sea has its old, larger size. Rostam's forty days with Sohrab on his shoulders are a folk tale, not part of the poem. The small paintings and the animations are AI-made in the manner of Safavid miniatures.</p></div>}
       </section>
     </>
   );
   // the verse card is drawn as part of the map, so it keeps the map's paper and ink in both themes
   const leaf = { background: PAPER, color: INK, borderRadius: 14, boxShadow: '0 0 0 1px #14265C, inset 0 0 0 3px ' + PAPER + ', inset 0 0 0 4px #D9B24C' }, soft = '#66566E';
   const Journey = () => {
-    const s = story.trip[trip], icon = (d) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>, round = btn + ' w-10 h-10 rounded-full inline-flex items-center justify-center disabled:opacity-35', ring = { boxShadow: 'inset 0 0 0 1px rgba(36,20,46,.28)', color: INK, outlineColor: LAPIS };
+    const s = story.trip[trip], w = wordsOf(story), icon = (d) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>, round = btn + ' w-10 h-10 rounded-full inline-flex items-center justify-center disabled:opacity-35', ring = { boxShadow: 'inset 0 0 0 1px rgba(36,20,46,.28)', color: INK, outlineColor: LAPIS };
     return (
-      <section aria-label="The road of the seven khans" className="px-5 pt-2.5 pb-4" style={leaf}>
+      <section aria-label={'The road: ' + story.en} className="px-5 pt-2.5 pb-4" style={leaf}>
         <style>{'@keyframes khan-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.khan-in{animation:none!important}}'}</style>
         <div key={trip} className="khan-in" aria-live={playing ? 'off' : 'polite'} style={{ animation: 'khan-in .45s ease-out both' }}>
-          <div className="flex items-center justify-between gap-3"><span className="text-[13px] whitespace-nowrap" style={{ color: soft }}>{trip === 0 ? 'Before the first khan' : trip === LAST ? 'After the seventh khan' : 'Khan ' + trip + ' of 7'}</span><span dir="rtl" lang="fa" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 21, lineHeight: 2.3, color: RED }}>{s.fa + (trip && trip < LAST && (roomy || !wide) ? ': ' + s.fb : '')}</span></div>
-          {s.clip && store.url && <div className="mt-1.5 mb-3"><Clip key={s.clip} base={store.url} name={s.clip} calm={calm()} label="Animation: the Simurgh dives onto the wagon and its blades, falls, and Esfandiar rises from the chest with his sword while the two chicks fly away." /></div>}
+          <div className="flex items-center justify-between gap-3"><span className="text-[13px] whitespace-nowrap" style={{ color: soft }}>{trip === 0 ? w.before : trip === LAST ? w.after : w.unit + ' ' + trip + ' of 7'}</span><span dir="rtl" lang="fa" style={{ fontFamily: NAST, fontWeight: 700, fontSize: 21, lineHeight: 2.3, color: RED }}>{s.fa + (trip && trip < LAST && (roomy || !wide) ? ': ' + s.fb : '')}</span></div>
+          {s.clip && store.url && <div className="mt-1.5 mb-3"><Clip key={s.clip} base={store.url} name={s.clip} calm={calm()} label={s.alt} /></div>}
           <div className="text-[17px] font-semibold leading-snug">{s.en}</div>
+          {s.note && <p className="m-0 mt-0.5 text-[13px] leading-[1.5]" style={{ color: soft }}>{s.note[0]} <a href={s.note[1]} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 whitespace-nowrap" style={{ color: LAPIS }}>Source</a></p>}
           {!roomy && <p className="m-0 mt-1 text-[14px] leading-[1.5]" style={{ color: soft }}>{s.t}</p>}
           <div dir="rtl" lang="fa" className="mt-1" style={{ fontFamily: NAST, fontWeight: 500, fontSize: roomy ? 20 : 17, lineHeight: 2.35 }}><div>{s.v[2]}</div><div style={{ textAlign: 'left' }}>{s.v[3]}</div></div>
           <p className="m-0 mt-2 text-[14px] leading-[1.5]">{s.v[4]} <a href={verseUrl(s.v)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 whitespace-nowrap text-[13px]" style={{ color: LAPIS }}>Read on Ganjoor</a></p>
         </div>
         <div className={'mt-2 pt-1.5 flex items-center gap-2' + (roomy ? '' : ' sticky bottom-0 pb-2 -mb-2')} style={{ background: PAPER }}>
-          <button type="button" aria-label="Previous khan" title="Previous khan" disabled={trip === 0} onClick={() => goTo(trip - 1)} className={round} style={ring}>{icon('M15 6l-6 6 6 6')}</button>
-          <button type="button" onClick={play} className={btn + ' h-10 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-medium'} style={{ background: LAPIS, color: '#fff', outlineColor: LAPIS }}>{playing ? icon('M9 6v12M15 6v12') : icon('M8 5.5v13l10-6.5z')}{playing ? 'Pause' : trip === LAST ? 'Ride again' : 'Ride on'}</button>
-          <button type="button" aria-label="Next khan" title="Next khan" disabled={trip === LAST} onClick={() => goTo(trip + 1)} className={round} style={ring}>{icon('M9 6l6 6-6 6')}</button>
+          <button type="button" aria-label={'Previous ' + w.unit.toLowerCase()} title={'Previous ' + w.unit.toLowerCase()} disabled={trip === 0} onClick={() => goTo(trip - 1)} className={round} style={ring}>{icon('M15 6l-6 6 6 6')}</button>
+          <button type="button" onClick={play} className={btn + ' h-10 px-5 rounded-full inline-flex items-center gap-2 text-[14px] font-medium'} style={{ background: LAPIS, color: '#fff', outlineColor: LAPIS }}>{playing ? icon('M9 6v12M15 6v12') : icon('M8 5.5v13l10-6.5z')}{playing ? 'Pause' : trip === LAST ? w.again : w.go}</button>
+          <button type="button" aria-label={'Next ' + w.unit.toLowerCase()} title={'Next ' + w.unit.toLowerCase()} disabled={trip === LAST} onClick={() => goTo(trip + 1)} className={round} style={ring}>{icon('M9 6l6 6-6 6')}</button>
         </div>
       </section>
     );

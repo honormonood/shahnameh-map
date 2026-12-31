@@ -2,7 +2,7 @@
 
 An interactive map of the lands of Ferdowsi's Shahnameh, drawn on the real terrain of the Middle East, Iran and Central Asia.
 
-**[Open the map](https://honormonood.github.io/shahnameh-map/)** · **[Rostam's seven khans](https://honormonood.github.io/shahnameh-map/?story=haftkhan)** · **[Esfandiar's seven khans](https://honormonood.github.io/shahnameh-map/?story=esfandiar)**
+**[Open the map](https://honormonood.github.io/shahnameh-map/)** · **[Rostam's seven khans](https://honormonood.github.io/shahnameh-map/?story=haftkhan)** · **[Rostam and Sohrab](https://honormonood.github.io/shahnameh-map/?story=sohrab)** · **[Esfandiar's seven khans](https://honormonood.github.io/shahnameh-map/?story=esfandiar)**
 
 [![The seven khans of Rostam on the map](assets/preview.jpg)](https://honormonood.github.io/shahnameh-map/?story=haftkhan)
 
@@ -19,6 +19,32 @@ Rostam rides from Sistan to free Kay Kavus from the White Div. The map follows h
 | 5 | Olad · اولاد | [بیفگند رستم کمند دراز / به خم اندر آمد سر سرفراز](https://ganjoor.net/ferdousi/shahname/kkavoos/sh9#bn49) |
 | 6 | Arzhang Div · ارژنگ دیو | [سر و گوش بگرفت و یالش دلیر / سر از تن بکندش به کردار شیر](https://ganjoor.net/ferdousi/shahname/kkavoos/sh10#bn6) |
 | 7 | The White Div · دیوِ سپید | [به تاریکی اندر یکی کوه دید / سراسر شده غار ازو ناپدید](https://ganjoor.net/ferdousi/shahname/kkavoos/sh11#bn21) |
+
+## رستم و سهراب
+
+A father and a son who have never met fight each other in a war. The map follows the story from Samangan to the White Fort and home to Sistan, in seven parts. Three of them have an animation.
+
+**The death of Sohrab** (15 seconds)
+
+[![Rostam and Sohrab fight, and Rostam sees the bead on the arm of his son](assets/video/sohrab-animated.webp)](https://honormonood.github.io/shahnameh-map/?story=sohrab&part=5)
+
+**The nushdaru** (10 seconds)
+
+[![King Kavus refuses the medicine, and Rostam hears that Sohrab is dead](assets/video/nushdaru-animated.webp)](https://honormonood.github.io/shahnameh-map/?story=sohrab&part=6)
+
+**Forty days** (12 seconds). This scene is a folk tale, not part of Ferdowsi's poem.
+
+[![Rostam carries Sohrab on his shoulders through a meadow and a snowy pass](assets/video/forty-days-animated.webp)](https://honormonood.github.io/shahnameh-map/?story=sohrab&part=7)
+
+| Part | | Beyt |
+| --- | --- | --- |
+| 1 | The bead · مهرهٔ رستم | [ور ایدونک آید ز اختر پسر / ببندش ببازو نشان پدر](https://ganjoor.net/ferdousi/shahname/sohrab/sh4#bn41) |
+| 2 | Who is my father? · نامِ پدر | [تو پور گو پیلتن رستمی / ز دستان سامی و از نیرمی](https://ganjoor.net/ferdousi/shahname/sohrab/sh5#bn12) |
+| 3 | Gordafarid · گردآفرید | [رها شد ز بند زره موی اوی / درفشان چو خورشید شد روی اوی](https://ganjoor.net/ferdousi/shahname/sohrab/sh7#bn31) |
+| 4 | The first day · نبردِ نخست | [چنین داد پاسخ که رستم نیم / هم از تخمهٔ سام نیرم نیم](https://ganjoor.net/ferdousi/shahname/sohrab/sh14#bn53) |
+| 5 | The death of Sohrab · مرگِ سهراب | [چو بگشاد خفتان و آن مهره دید / همه جامه بر خویشتن بردرید](https://ganjoor.net/ferdousi/shahname/sohrab/sh18#bn34) |
+| 6 | The nushdaru · نوشدارو | [ازان نوشدارو که در گنج تست / کجا خستگان را کند تن درست](https://ganjoor.net/ferdousi/shahname/sohrab/sh19#bn5) |
+| 7 | Forty days · چهل روز بر دوش | [کرا آمد این پیش کامد مرا / بکشتم جوانی به پیران سرا](https://ganjoor.net/ferdousi/shahname/sohrab/sh20#bn8) |
 
 ## هفت‌خانِ اسفندیار
 
@@ -50,7 +76,9 @@ A link can open one khan directly, for example [`?story=esfandiar&khan=5`](https
 - The poem does not say where the khans of either hero are, so they are spaced evenly along each road. A name marked with ؟ is unknown or disputed, and that includes Mazandaran.
 - Only the Jeyhun is a border the poem states. The other edges between the lands are approximate and soft on purpose.
 - Coastlines, rivers and modern borders: [Natural Earth](https://www.naturalearthdata.com/). Terrain: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), which combine SRTM, GMTED2010, ETOPO1 and other public elevation data.
-- The paintings and the animation are AI-generated in the style of Safavid miniatures. They are not historical works.
+- Rostam carrying Sohrab on his shoulders for forty days comes from folk storytellers, not from the poem. The [Center for the Great Islamic Encyclopedia](https://www.cgie.org.ir/fa/article/246750/) describes these tellings. The beyt shown with that scene is from Rostam's mourning in the poem.
+- The poem puts the fight of Rostam and Sohrab in front of the White Fort. The scenes are spread along the road home so that each one can be seen.
+- The paintings and the animations are AI-generated in the style of Safavid miniatures. They are not historical works.
 - Fonts: Noto Nastaliq Urdu and Markazi Text, under the SIL Open Font License.
 
 ## Run it on your computer
