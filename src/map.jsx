@@ -319,10 +319,10 @@ export default function ShahnamehMap() {
   React.useEffect(() => { const f = () => { if (document.hidden) setPlaying(false); }; document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
   React.useEffect(() => { const el = panelRef.current, row = roomy && el && el.querySelector('[data-step="' + trip + '"]'); if (!row) return; const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); if (b.top < a.top + 8 || b.bottom > a.bottom - 8) el.scrollTo({ top: el.scrollTop + b.top - a.top - a.height * 0.35, behavior: calm() ? 'auto' : 'smooth' }); }, [trip, roomy]);
   React.useEffect(() => { ask(); }, [lang, modern, stop, ready, dark, trip]);
-  React.useEffect(() => { const f = () => { pushed.current = false; setSel(readUrl()); }; window.addEventListener('popstate', f); return () => window.removeEventListener('popstate', f); }, []);
+  React.useEffect(() => { const f = () => { pushed.current = false; want.current = readKhan(); setSel(readUrl()); }; window.addEventListener('popstate', f); return () => window.removeEventListener('popstate', f); }, []);
   React.useEffect(() => () => { cancelAnimationFrame(anim.current); cancelAnimationFrame(raf.current); }, []);
 
-  const open = (n) => { const first = !live.current.sel; writeUrl(n, first); if (first) pushed.current = true; setSel(n); };
+  const open = (n) => { want.current = 0; const first = !live.current.sel; writeUrl(n, first); if (first) pushed.current = true; setSel(n); };
   const back = () => { if (pushed.current) { pushed.current = false; window.history.back(); } else { writeUrl(null, false); setSel(null); } };
 
   // pointer, wheel and keyboard
